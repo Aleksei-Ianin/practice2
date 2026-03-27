@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor #EBF5FB
+    BorderColor #2E75B6
+}
+
+interface "Observer" as Observer <<interface>> {
+    + Update(eventType string, data interface{})
+}
+
+interface "Subject" as Subject <<interface>> {
+    + Subscribe(observer Observer)
+    + Unsubscribe(observer Observer)
+    + Notify(eventType string, data interface{})
+}
+
+class "NotificationService" as NotificationService <<struct>> {
+    - observers []Observer
+    + Subscribe(observer Observer)
+    + Unsubscribe(observer Observer)
+    + Notify(eventType string, data interface{})
+    + SendEvent(eventType string, data map[string]interface{})
+}
+
+class "EmailNotifier" as EmailNotifier <<struct>> {
+    - email string
+    - smtpHost string
+    + Update(eventType string, data interface{})
+}
+
+class "SmsNotifier" as SmsNotifier <<struct>> {
+    - phoneNumber string
+    - apiKey string
+    + Update(eventType string, data interface{})
+}
+
+class "PushNotifier" as PushNotifier <<struct>> {
+    - deviceToken string
+    + Update(eventType string, data interface{})
+}
+
+Subject <|.. NotificationService
+Observer <|.. EmailNotifier
+Observer <|.. SmsNotifier
+Observer <|.. PushNotifier
+NotificationService "1" o-- "*" Observer : notifies
+
+@enduml

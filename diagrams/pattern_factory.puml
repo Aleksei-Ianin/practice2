@@ -1,0 +1,39 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor #EBF5FB
+    BorderColor #2E75B6
+}
+
+interface "NotifierFactory" as NotifierFactory <<interface>> {
+    + CreateNotifier(config map[string]interface{}) Observer
+    + GetType() string
+}
+
+class "EmailNotifierFactory" as EmailNotifierFactory <<struct>> {
+    + CreateNotifier(config map[string]interface{}) Observer
+    + GetType() string
+}
+
+class "SmsNotifierFactory" as SmsNotifierFactory <<struct>> {
+    + CreateNotifier(config map[string]interface{}) Observer
+    + GetType() string
+}
+
+class "PushNotifierFactory" as PushNotifierFactory <<struct>> {
+    + CreateNotifier(config map[string]interface{}) Observer
+    + GetType() string
+}
+
+interface "Observer" as Observer <<interface>> {
+    + Update(eventType string, data interface{})
+}
+
+NotifierFactory <|.. EmailNotifierFactory
+NotifierFactory <|.. SmsNotifierFactory
+NotifierFactory <|.. PushNotifierFactory
+EmailNotifierFactory ..> Observer : <<creates>>
+SmsNotifierFactory ..> Observer : <<creates>>
+PushNotifierFactory ..> Observer : <<creates>>
+
+@enduml
